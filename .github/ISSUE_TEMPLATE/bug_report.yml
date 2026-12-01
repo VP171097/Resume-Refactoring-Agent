@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in a script, workflow or documented command.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use fictional or redacted test data. Do not attach an unredacted resume, phone number, email address or other personal information.
+  - type: input
+    id: version
+    attributes:
+      label: Project version or commit
+      description: For example, v2.0.0 or a commit SHA.
+      placeholder: v2.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and Python version.
+      placeholder: Windows 11, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Commands and minimal fictional input needed to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output (redacted)
+      render: text
+    validations:
+      required: false

@@ -1,212 +1,176 @@
 # Resume Refactoring Agent
 
-**A command-driven AI skill for resume audits, ATS-aware improvements, job-description tailoring, and LinkedIn alignment.**
+**An evidence-first AI resume assistant for job seekers across roles and industries.**
 
-Choose an operation by entering a short command. The agent works from your supplied resume and supporting information without inventing experience, skills, metrics, or achievements.
+Resume Refactoring Agent helps turn real career experience into a clearer, role-targeted resume. It combines a command-driven AI skill with local Python utilities for resume checks and a consolidated job-application readiness report.
 
-> **Core principle:** Improve how real experience is presented. Never manufacture experience.
+> **Guiding principle:** Present real experience more effectively. Never invent skills, employers, dates, metrics, responsibilities, ownership, or achievements.
+
+[Try the demo](docs/demo.md) · [Get started](docs/getting-started.md) · [Report a bug](https://github.com/VP171097/Resume-Refactoring-Agent/issues/new?template=bug_report.yml) · [Share feedback](https://github.com/VP171097/Resume-Refactoring-Agent/issues/new?template=review_feedback.yml)
+
+## What it does
+
+- Reviews resume structure, clarity, evidence and ATS readability.
+- Tailors content to a supplied job description and highlights literal keyword coverage.
+- Prompts candidates to verify missing skills and strengthen achievement evidence.
+- Checks employment chronology and readability signals.
+- Produces a consolidated application-readiness report in Markdown or JSON.
+- Keeps human verification central: results are heuristic signals, not hiring decisions.
+
+## See it in action
+
+The [step-by-step demo](docs/demo.md) uses fictional sample data included in this repository. It shows the local Python workflow from resume and job description inputs to a consolidated report.
+
+```bash
+python scripts/resume_application.py examples/sample-resume.txt \
+  --jd examples/sample-job-description.txt \
+  --format markdown --output /tmp/application-report.md
+```
+
+The report combines resume scoring, literal job-description matching, evidence prompts, readability review, chronology signals and a human-review checklist. Its status is always `REVIEW_REQUIRED`.
 
 ## Quick start
 
-1. Upload your latest resume (PDF or DOCX).
-2. Enter a command, for example **/audit**.
-3. Add a target role or instructions after the command.
-4. For job tailoring, also provide the job description.
-
-Examples:
-- **/audit** Senior Data Engineer
-- **/tailor** Data Engineer — use the attached job description
-- **/rewrite** Experience section — concise, impact-focused bullets
-- **/quality** Check the attached resume file
-- **/ats** Keep it to two pages and use a single-column layout
-- **/linkedin** Align my headline and About with my resume
-- **/final** Check this resume before I apply
-
-Enter **/help** to see all commands.
-
-## Command reference
-
-| Command | Aliases | What it does | Main input |
-|---|---|---|---|
-| /help | /commands, /menu | Displays commands and usage | None |
-| /audit | /review | Reviews strengths, weaknesses, missing evidence, and ATS readability | Resume |
-| /tailor | /jd, /match | Tailors resume to a job and creates a match/gap matrix | Resume + job description |
-| /rewrite | /experience, /bullets | Rewrites selected sections and bullets | Resume or selected text |
-| /ats | /optimize | Improves ATS structure, readability, and keyword placement | Resume |
-| /quality | /automated-check, /lint | Runs automated file checks where execution is available | Resume file |
-| /score | /resume-score | Scores resume content across six dimensions | Resume |
-| /match | /jd-match | Measures literal JD term coverage | Resume + JD |
-| /gaps | /missing-keywords | Finds JD terms not present for verification | Resume + JD |
-| /achievements | /achievement-builder | Builds evidence prompts and safe bullet templates | Resume |
-| /timeline | /chronology | Extracts employment date ranges and flags chronology for review | TXT/MD resume |
-| /privacy | /redact | Redacts email, phone-like numbers, and URLs in a separate copy | TXT/MD resume |
-| /evidence | /claim-audit | Builds a claim-to-evidence review ledger | TXT/MD resume; evidence notes optional |
-| /readability | /clarity | Flags long bullets, filler phrases, and repeated terms | TXT/MD resume |
-| /application | /pack, /readiness | Builds one consolidated job-application readiness report | Resume + JD; evidence notes optional |
-| /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
-| /position | /career | Positions experience for a target role or seniority | Resume + target role |
-| /summary | /profile | Creates or improves the professional summary | Resume + target role |
-| /skills | /keywords | Organizes skills and maps keywords to evidence | Resume |
-| /final | /qa, /check | Runs final accuracy and submission-readiness checks | Revised resume |
-| /coverletter | /cover | Drafts a role-specific cover letter | Resume + job description |
-| /all | /complete | Runs the complete improvement workflow | Resume; JD/profile optional |
-
-Commands are case-insensitive. A leading slash is optional.
-
-## Example inputs and outputs
-
-The `examples/` directory contains a fictional sample resume, a sample command input, and an illustrative audit output. These demonstrate the expected level of detail and evidence-based rewriting. All sample identities and career details are fictional.
-
-- [Sample resume input](examples/sample-input.md)
-- [Sample resume file for checker](examples/sample-resume.txt)
-- [Illustrative audit output](examples/sample-output.md)
-
-## Automated resume quality checks
-
-A local read-only checker is included:
+### 1. Get the project
 
 ```bash
-python -m pip install python-docx pypdf
-python scripts/check_resume.py path/to/resume.docx
-python scripts/check_resume.py path/to/resume.pdf --json report.json
-python scripts/check_resume.py path/to/resume.txt --strict
+git clone https://github.com/VP171097/Resume-Refactoring-Agent.git
+cd Resume-Refactoring-Agent
 ```
 
-Supported formats: TXT, MD, DOCX, and text-based PDF. The script checks extractable text, common section labels, email/phone-like patterns, common placeholders, first-person wording, and repeated headings. It reports PASS/WARN/FAIL and can write JSON.
+### 2. Set up Python
 
-A GitHub Actions workflow runs the checker against the sample resume on relevant pushes and pull requests.
-
-- [Automated checks guide](docs/automated-quality-checks.md)
-- [Quality checker source](scripts/check_resume.py)
-- [GitHub Actions workflow](.github/workflows/resume-quality.yml)
-
-**Limitations:** Checks are heuristic. They cannot validate the truth of claims, inspect every visual layout defect, reproduce a specific employer's ATS, or guarantee ATS parsing or hiring outcomes. Human review is required.
-
-## DOCX and PDF generation
-
-The document guide explains how to generate an editable DOCX using `python-docx` and a PDF using ReportLab Platypus, with code examples and a final validation checklist.
-
-- [DOCX/PDF generation guide](docs/docx-pdf-generation.md)
-
-Recommended delivery: create and review the DOCX first, export or generate the PDF from the same approved content, compare the extracted text, then run `/quality` and `/final`.
-
-## v1.1.0 intelligence upgrade
-
-New commands extend the agent to evidence-aware analysis:
-
-| Command | Purpose | Required input |
-|---|---|---|
-| /score | Transparent six-dimension content-quality score out of 100 | Resume |
-| /match | Literal JD term coverage with matched/not-found terms | Resume + JD |
-| /gaps | Investigate missing or weakly visible JD terms | Resume + JD |
-| /achievements | Evidence-gathering prompts and safe bullet templates | Resume |
-
-Run the analyzer locally:
+Python 3.10+ is recommended; CI currently tests on Python 3.12. The core scripts use the Python standard library. Install optional packages only when you need DOCX or PDF extraction:
 
 ```bash
+python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+# Optional: DOCX and text-based PDF support
+python -m pip install python-docx pypdf
+```
+
+### 3. Run the checks
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/check_resume.py examples/sample-resume.txt
+python scripts/resume_analyzer.py examples/sample-resume.txt --mode score
+python scripts/resume_application.py examples/sample-resume.txt \
+  --jd examples/sample-job-description.txt \
+  --format json --output /tmp/application-report.json
+```
+
+See [Getting Started and setup verification](docs/getting-started.md) for Windows/macOS/Linux notes, supported formats, optional dependencies and troubleshooting.
+
+## Use the AI skill
+
+The slash commands below are prompts for an AI assistant that has this skill loaded; they are **not shell commands**. Upload or provide your resume and, where needed, the job description.
+
+| Command | Alias | Purpose |
+|---|---|---|
+| `/help` | `/commands`, `/menu` | Show all commands and usage |
+| `/audit` | `/review` | Review strengths, issues, evidence and ATS readability |
+| `/tailor` | `/jd` | Tailor resume to a job description |
+| `/rewrite` | `/experience`, `/bullets` | Rewrite selected content without changing facts |
+| `/ats` | `/optimize` | Improve structure and natural keyword placement |
+| `/quality` | `/automated-check`, `/lint` | Run or perform structured quality checks |
+| `/score` | `/resume-score` | Heuristic content-quality score |
+| `/match` | `/jd-match` | Literal job-description term overlap |
+| `/gaps` | `/missing-keywords` | Terms not found, for candidate investigation |
+| `/achievements` | `/achievement-builder` | Evidence prompts and safe bullet templates |
+| `/timeline` | `/chronology` | Employment date-range review |
+| `/privacy` | `/redact` | Partial redaction into a separate copy |
+| `/evidence` | `/claim-audit` | Claim-to-evidence review ledger |
+| `/readability` | `/clarity` | Long bullets, filler and repeated-term flags |
+| `/application` | `/pack`, `/readiness` | Consolidated resume + JD readiness report |
+| `/linkedin` | `/sync` | Align LinkedIn content with the resume |
+| `/position` | `/career` | Position experience for role/domain/seniority |
+| `/summary` | `/profile` | Improve professional summary |
+| `/skills` | `/keywords` | Organize skills and map to evidence |
+| `/final` | `/qa`, `/check` | Final accuracy and submission checks |
+| `/coverletter` | `/cover` | Draft a role-specific cover letter |
+| `/all` | `/complete` | Run the full improvement workflow |
+
+Commands are case-insensitive; a leading slash is optional. The complete skill specification is in [SKILL.md](SKILL.md).
+
+## Local Python tools
+
+| Script | What it does |
+|---|---|
+| `scripts/check_resume.py` | File-level quality checks; TXT, MD, DOCX, text-based PDF |
+| `scripts/resume_analyzer.py` | Score, JD match/gaps and achievement prompts |
+| `scripts/resume_timeline.py` | Employment chronology review; TXT/MD |
+| `scripts/resume_privacy.py` | Partial redaction into a separate file; TXT/MD |
+| `scripts/resume_evidence.py` | Claim/evidence review ledger; TXT/MD |
+| `scripts/resume_readability.py` | Readability signals; TXT/MD |
+| `scripts/resume_application.py` | Consolidated Markdown/JSON report |
+
+Examples:
+
+```bash
+# Score and compare
 python scripts/resume_analyzer.py resume.docx --mode score
 python scripts/resume_analyzer.py resume.pdf --mode match --jd job-description.txt
-python scripts/resume_analyzer.py resume.txt --mode gaps --jd job-description.txt --json gaps.json
-python scripts/resume_analyzer.py resume.txt --mode achievements
+
+# Review evidence and clarity
+python scripts/resume_evidence.py resume.txt --evidence evidence-notes.txt --json evidence.json
+python scripts/resume_readability.py resume.txt --json readability.json
+
+# Build the complete report
+python scripts/resume_application.py resume.docx --jd job-description.pdf \
+  --evidence evidence-notes.md --format json --output application-report.json
+```
+
+DOCX extraction requires `python-docx`; PDF extraction requires `pypdf`. PDF support is for text-based PDFs, not OCR of scanned documents. The privacy utility performs partial redaction only; it does not guarantee anonymization.
+
+## Sample files
+
+- [Fictional sample resume](examples/sample-resume.txt)
+- [Fictional sample job description](examples/sample-job-description.txt)
+- [Sample command input](examples/sample-input.md)
+- [Illustrative audit output](examples/sample-output.md)
+
+All sample identities and career details are fictional. Do not upload or commit real resumes, contact details or private evidence notes.
+
+## Testing and CI
+
+Run the test suite from the repository root:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-The scoring dimensions are experience relevance (25), technical skills (20), achievement quality (20), JD alignment (15), structure (10), and readability (10).
+GitHub Actions runs unit tests and sample smoke checks on Python 3.12. See the [Resume intelligence workflow](.github/workflows/resume-intelligence.yml) and [Resume quality workflow](.github/workflows/resume-quality.yml).
 
-**Important:** These are heuristic indicators, not ATS scores, hiring probabilities, or verification of competence. A keyword hit is not proof of skill; a missing term may be expressed by a synonym. Candidate confirmation is required before adding any skill, metric, or achievement.
+## Feedback and reviews
 
-## v1.2.0 chronology and privacy utilities
+Trying it with a fictional or redacted resume? Please share:
+- Your broad job family and seniority level (no personal details needed).
+- Which command or script you tried.
+- What worked, what was confusing, and what was inaccurate.
+- Your most useful improvement idea.
 
-Check employment dates and potential overlaps:
+Use [Bug report](https://github.com/VP171097/Resume-Refactoring-Agent/issues/new?template=bug_report.yml), [Feature request](https://github.com/VP171097/Resume-Refactoring-Agent/issues/new?template=feature_request.yml), or [Review feedback](https://github.com/VP171097/Resume-Refactoring-Agent/issues/new?template=review_feedback.yml). Never post an unredacted resume or personal contact information in a public issue.
 
-```bash
-python scripts/resume_timeline.py resume.txt
-python scripts/resume_timeline.py resume.md --json timeline.json
-```
+## Scope and limitations
 
-Create a separate redacted copy before sharing:
+This project is designed to be useful across job families, but it does not yet contain a validated specialist rubric for every occupation. Domain-specific terminology and evaluation criteria may need human review.
 
-```bash
-python scripts/resume_privacy.py resume.txt --output resume-redacted.txt
-```
+- Scores are heuristic content-quality indicators, not ATS scores or hiring probabilities.
+- Keyword matching is literal; synonyms may be missed and matches do not prove proficiency.
+- Evidence matching is a retrieval hint only; claims remain `MANUAL_REVIEW_REQUIRED`.
+- Chronology overlaps and readability flags are prompts for review, not proof of an error.
+- The application report status is `REVIEW_REQUIRED`; it is not an apply/reject recommendation.
+- The tools do not verify employment, qualifications, skills, authorship or outcomes, and do not submit applications.
 
-These new utilities accept TXT and MD. Timeline overlaps are review prompts, not proof of an error. Redaction covers email-like addresses, phone-like numbers, and URLs only; it is not guaranteed anonymization and does not overwrite the source. Review the output before sharing. The v1.2.0 upgrade also fixes over-escaped quality-checker patterns.
+## Project version
 
-See [v1.2.0 upgrade notes](docs/v1.2.0-upgrade.md).
+Current version: **v2.0.0**. See [CHANGELOG.md](CHANGELOG.md) and [v2.0.0 upgrade notes](docs/v2.0.0-upgrade.md).
 
+## Copyright and permitted use
 
-## v1.3.0 evidence and readability upgrade
-
-Build a claim review ledger, optionally using a plain-text evidence-notes file (one note per line):
-
-```bash
-python scripts/resume_evidence.py resume.txt --evidence evidence-notes.txt --json evidence-ledger.json
-```
-
-Review clarity signals without changing the source:
-
-```bash
-python scripts/resume_readability.py resume.txt --json readability.json
-```
-
-The evidence tool uses token overlap only to suggest candidate notes; every claim remains marked `MANUAL_REVIEW_REQUIRED`. It cannot prove authorship, ownership, skill, or impact. The readability tool flags long bullets/sentences, filler phrases, and repeated terms using approximate heuristics. Both utilities accept TXT and MD and never rewrite the resume. See [v1.3.0 upgrade notes](docs/v1.3.0-upgrade.md).
-
-## v2.0.0 unified application readiness
-
-Use the new command to consolidate the existing analysis tools into one report:
-
-    python scripts/resume_application.py resume.docx --jd job-description.pdf --format markdown --output application-report.md
-    python scripts/resume_application.py resume.pdf --jd job-description.txt --evidence evidence-notes.md --format json --output application-report.json
-
-The pipeline combines scoring, literal JD match/gaps, achievement prompts, evidence review, readability and chronology. JSON reports include schema version 1.0 and SHA-256 fingerprints of the input files. The pipeline is read-only; all findings are heuristic and the report status remains REVIEW_REQUIRED. See [v2.0.0 upgrade notes](docs/v2.0.0-upgrade.md).
-
-## Workflow
-
-1. **Intake** — identify the command, target role, and supplied files.
-2. **Fact extraction** — capture employers, titles, dates, projects, technologies, responsibilities, achievements, and qualifications.
-3. **Diagnosis** — identify relevance, clarity, evidence, ATS readability, and content gaps.
-4. **Execution** — perform the selected operation.
-5. **Quality assurance** — check accuracy, consistency, formatting, and keyword use.
-6. **Delivery** — provide the requested result and unresolved questions.
-
-## Data Engineering specialization
-
-The repository includes a Data Engineering keyword reference for experience involving SQL, Python, PySpark, Apache Spark, Databricks, Delta Lake, Lakehouse, Azure Data Factory, ADLS, AWS S3, Kafka, streaming, CDC, orchestration, medallion architecture, performance tuning, CI/CD, and governance.
-
-These are reference keywords, not automatic resume additions. A technology should appear only when the candidate's actual experience supports it and it is relevant to the target role.
-
-## Repository structure
-
-    Resume-Refactoring-Agent/
-    ├── SKILL.md
-    ├── README.md
-    ├── VERSION
-    ├── CHANGELOG.md
-    ├── scripts/resume_analyzer.py
-    ├── tests/
-    ├── docs/intelligence-upgrade.md
-    ├── examples/
-    ├── docs/
-    ├── scripts/
-    ├── .github/workflows/
-    ├── references/
-    ├── workflows/
-    └── templates/
-
-## Accuracy and responsible use
-
-- Never invent employers, job titles, dates, responsibilities, technologies, certifications, education, project scope, metrics, or outcomes.
-- Never turn exposure or learning into professional hands-on experience.
-- Never convert team achievements into individual ownership without evidence.
-- Ask the candidate to verify conflicting dates or unclear claims.
-- Do not keyword-stuff or hide text for ATS manipulation.
-- Do not claim a guaranteed ATS score, interview, or job offer.
-- Keep personal contact information private unless the candidate chooses to include it.
-
-## Version
-
-Current repository version: **v2.0.0**. See [CHANGELOG.md](CHANGELOG.md).
-
-## License
-
-This repository uses a **proprietary, all-rights-reserved notice**. No permission is granted to copy, modify, redistribute, or commercially exploit its contents without prior written permission, subject to applicable law and GitHub's platform terms. See [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md). This is not an open-source license.
+Copyright © 2026 Vivek Pandey, All Rights Reserved. This repository is proprietary. No open-source license or redistribution rights are granted. Review [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md) for the applicable terms. Do not assume that public repository visibility grants permission to copy, modify, redistribute or commercially exploit the contents.

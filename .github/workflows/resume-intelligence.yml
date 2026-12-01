@@ -5,6 +5,10 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "README.md"
+      - "docs/**"
+      - "examples/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - ".github/workflows/**"
   pull_request:
     paths:

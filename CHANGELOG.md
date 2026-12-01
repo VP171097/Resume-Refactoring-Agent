@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Public-facing README refresh with quick start, complete command reference, tool boundaries, privacy notes and feedback links.
+- Reproducible demo walkthrough and cross-platform setup/verification guide.
+- GitHub issue forms for bug reports, feature requests and user reviews, with privacy reminders.
+
+
 ## v2.0.0
 
 Major release: unified job-application readiness pipeline.

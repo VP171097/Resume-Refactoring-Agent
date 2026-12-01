@@ -1,0 +1,88 @@
+name: User review and feedback
+description: Share your experience after trying the project with fictional or redacted data.
+title: "[Review]: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Resume Refactoring Agent. Do not upload or paste an unredacted resume, job application, contact details or private evidence notes. Feedback is public.
+  - type: dropdown
+    id: role_family
+    attributes:
+      label: Job family tested
+      options:
+        - Software / IT / Data
+        - Engineering
+        - Finance / Accounting
+        - Sales / Marketing
+        - HR / Recruiting
+        - Operations / Supply Chain
+        - Healthcare
+        - Education
+        - Management / Product
+        - Entry-level / Student
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: seniority
+    attributes:
+      label: Experience level
+      options:
+        - Student / Fresher
+        - Junior
+        - Mid-level
+        - Senior
+        - Lead / Manager
+        - Executive
+        - Prefer not to say
+    validations:
+      required: false
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: What did you test?
+      options:
+        - label: README setup instructions
+        - label: Local Python scripts
+        - label: AI skill commands
+        - label: Application readiness report
+        - label: DOCX or PDF input
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Overall experience
+      options:
+        - 5 — Excellent
+        - 4 — Good
+        - 3 — Mixed
+        - 2 — Needs work
+        - 1 — Poor
+    validations:
+      required: true
+  - type: textarea
+    id: helpful
+    attributes:
+      label: What worked well?
+    validations:
+      required: true
+  - type: textarea
+    id: issues
+    attributes:
+      label: What was confusing, inaccurate or broken?
+    validations:
+      required: false
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: What should be improved next?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I have not included personal or confidential resume information.
+          required: true
