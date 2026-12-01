@@ -1,18 +1,25 @@
 # Changelog
 
-## v1.0.0
+## v1.1.0
 
-Initial command-driven release.
+Intelligence upgrade.
 
 ### Added
-- Short command interface and aliases for resume operations.
-- Example resume input and illustrative audit output.
-- Read-only quality checker for TXT, Markdown, DOCX, and text-based PDF resumes.
-- Optional JSON quality report and strict warning mode.
-- GitHub Actions workflow to run checks against the sample resume.
-- DOCX and PDF generation guidance using python-docx and ReportLab Platypus.
-- Accuracy-first guardrails against fabricated experience, skills, metrics, and outcomes.
+- `/score` with a transparent six-dimension, 100-point heuristic framework.
+- `/match` for literal job-description term coverage.
+- `/gaps` for missing JD term investigation prompts.
+- `/achievements` for evidence-gathering prompts and safe bullet templates.
+- Local `scripts/resume_analyzer.py` supporting TXT, MD, DOCX, and text-based PDF.
+- Unit tests for scoring, matching, weak bullet detection, and no-JD disclosure.
+- Dedicated GitHub Actions workflow for tests and sample analysis.
+- Documentation for scoring and responsible interpretation.
 
-### Notes
-- Quality checks are heuristic and do not verify truth or guarantee ATS compatibility.
-- Example candidate information is fictional and for demonstration only.
+### Guardrails
+- A keyword hit is not proof of proficiency.
+- A missing term may be represented by a synonym.
+- No unsupported metrics, skills, or achievements are generated.
+- Scores are content-quality heuristics, not ATS scores or hiring predictions.
+
+## v1.0.0
+
+Initial command-driven release. See the v1.0.0 release notes.
