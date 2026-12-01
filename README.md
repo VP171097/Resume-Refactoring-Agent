@@ -38,6 +38,8 @@ Enter **/help** to see all commands.
 | /match | /jd-match | Measures literal JD term coverage | Resume + JD |
 | /gaps | /missing-keywords | Finds JD terms not present for verification | Resume + JD |
 | /achievements | /achievement-builder | Builds evidence prompts and safe bullet templates | Resume |
+| /timeline | /chronology | Extracts employment date ranges and flags chronology for review | TXT/MD resume |
+| /privacy | /redact | Redacts email, phone-like numbers, and URLs in a separate copy | TXT/MD resume |
 | /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
 | /position | /career | Positions experience for a target role or seniority | Resume + target role |
 | /summary | /profile | Creates or improves the professional summary | Resume + target role |
@@ -110,6 +112,25 @@ The scoring dimensions are experience relevance (25), technical skills (20), ach
 
 **Important:** These are heuristic indicators, not ATS scores, hiring probabilities, or verification of competence. A keyword hit is not proof of skill; a missing term may be expressed by a synonym. Candidate confirmation is required before adding any skill, metric, or achievement.
 
+## v1.2.0 chronology and privacy utilities
+
+Check employment dates and potential overlaps:
+
+```bash
+python scripts/resume_timeline.py resume.txt
+python scripts/resume_timeline.py resume.md --json timeline.json
+```
+
+Create a separate redacted copy before sharing:
+
+```bash
+python scripts/resume_privacy.py resume.txt --output resume-redacted.txt
+```
+
+These new utilities accept TXT and MD. Timeline overlaps are review prompts, not proof of an error. Redaction covers email-like addresses, phone-like numbers, and URLs only; it is not guaranteed anonymization and does not overwrite the source. Review the output before sharing. The v1.2.0 upgrade also fixes over-escaped quality-checker patterns.
+
+See [v1.2.0 upgrade notes](docs/v1.2.0-upgrade.md).
+
 ## Workflow
 
 1. **Intake** — identify the command, target role, and supplied files.
@@ -155,7 +176,7 @@ These are reference keywords, not automatic resume additions. A technology shoul
 
 ## Version
 
-Current repository version: **v1.1.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current repository version: **v1.2.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
