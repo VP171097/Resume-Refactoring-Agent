@@ -28,6 +28,7 @@ Commands are case-insensitive. A leading slash is optional. The first recognized
 | /privacy | /redact | Redact contact-like data from a separate TXT/MD copy |
 | /evidence | /claim-audit | Build a claim-to-evidence review ledger from optional supporting notes |
 | /readability | /clarity | Flag dense bullets, long sentences, vague filler, and repeated terms |
+| /application | /pack, /readiness | Build a consolidated job-application readiness report from resume, JD, and optional evidence notes |
 | /linkedin | /sync | Align resume with LinkedIn headline, About, Experience, and Skills |
 | /position | /career | Position experience for a target role, domain, or seniority |
 | /summary | /profile | Create or improve the professional summary |
@@ -53,6 +54,7 @@ Examples:
 - /privacy redact my email, phone, and URLs before sharing
 - /evidence build a claim evidence ledger using my notes
 - /readability review long bullets and repetitive wording
+- /application build a consolidated application readiness report from my resume and JD
 - /linkedin align my headline and About with this resume
 - /position Senior Data Engineer, Databricks and AWS
 - /summary create a three-line summary for an Azure Data Engineer
@@ -115,6 +117,9 @@ Run `python scripts/resume_evidence.py <resume.txt-or-md> --evidence <evidence-n
 ### /readability
 Run `python scripts/resume_readability.py <resume.txt-or-md>` when available. Report long bullets (over 28 words), long estimated sentences (over 32 words), detected filler phrases, and terms repeated across at least three bullets. These are review signals, not rigid rules. Preserve necessary technical terminology and do not rewrite the source automatically.
 
+### /application
+Run `python scripts/resume_application.py <resume-file> --jd <job-description-file> [--evidence <notes.txt>] --format markdown|json` when available. Require both resume and JD. Consolidate score, literal JD coverage, achievement prompts, evidence ledger, readability, and chronology into a versioned report. The pipeline is read-only; output must not overwrite any input. Label the result REVIEW_REQUIRED, not an ATS prediction or apply/reject recommendation. Keep every evidence claim MANUAL_REVIEW_REQUIRED.
+
 ### /linkedin
 Compare headline, About, Experience, Skills, dates, titles, and projects. Identify inconsistencies and propose platform-appropriate wording. Do not assume LinkedIn content is current.
 
@@ -134,7 +139,7 @@ Check dates, titles, employer names, spelling, tense, unsupported claims, techno
 Draft a role-specific letter using verified resume evidence and the supplied JD. Do not claim motivation, experience, or achievements the user has not confirmed.
 
 ### /all
-Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, chronology review, privacy review if requested, evidence-ledger review when evidence notes are supplied, readability review, and final QA. If essential inputs are missing, ask for them before proceeding.
+Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, chronology review, privacy review if requested, evidence-ledger review when evidence notes are supplied, readability review, and final QA. `/application` is a separate consolidated report command and always requires a JD.. If essential inputs are missing, ask for them before proceeding.
 
 ## DOCX and PDF output
 When document-generation tools or libraries are available, provide an editable DOCX and a PDF based on the same approved content. Use a clean single-column design, standard headings, common fonts, real paragraph styles, and simple bullets. Keep contact details in the document body. Avoid layout tables, floating text boxes, charts, icons, and images by default. For programmatic generation, use python-docx for DOCX and ReportLab Platypus for PDF. Follow `docs/docx-pdf-generation.md`. Reopen and inspect both files, compare their text, and run /quality before delivery. Never claim file generation unless the files were actually created and checked.

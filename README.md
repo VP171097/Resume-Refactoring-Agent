@@ -42,6 +42,7 @@ Enter **/help** to see all commands.
 | /privacy | /redact | Redacts email, phone-like numbers, and URLs in a separate copy | TXT/MD resume |
 | /evidence | /claim-audit | Builds a claim-to-evidence review ledger | TXT/MD resume; evidence notes optional |
 | /readability | /clarity | Flags long bullets, filler phrases, and repeated terms | TXT/MD resume |
+| /application | /pack, /readiness | Builds one consolidated job-application readiness report | Resume + JD; evidence notes optional |
 | /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
 | /position | /career | Positions experience for a target role or seniority | Resume + target role |
 | /summary | /profile | Creates or improves the professional summary | Resume + target role |
@@ -150,6 +151,15 @@ python scripts/resume_readability.py resume.txt --json readability.json
 
 The evidence tool uses token overlap only to suggest candidate notes; every claim remains marked `MANUAL_REVIEW_REQUIRED`. It cannot prove authorship, ownership, skill, or impact. The readability tool flags long bullets/sentences, filler phrases, and repeated terms using approximate heuristics. Both utilities accept TXT and MD and never rewrite the resume. See [v1.3.0 upgrade notes](docs/v1.3.0-upgrade.md).
 
+## v2.0.0 unified application readiness
+
+Use the new command to consolidate the existing analysis tools into one report:
+
+    python scripts/resume_application.py resume.docx --jd job-description.pdf --format markdown --output application-report.md
+    python scripts/resume_application.py resume.pdf --jd job-description.txt --evidence evidence-notes.md --format json --output application-report.json
+
+The pipeline combines scoring, literal JD match/gaps, achievement prompts, evidence review, readability and chronology. JSON reports include schema version 1.0 and SHA-256 fingerprints of the input files. The pipeline is read-only; all findings are heuristic and the report status remains REVIEW_REQUIRED. See [v2.0.0 upgrade notes](docs/v2.0.0-upgrade.md).
+
 ## Workflow
 
 1. **Intake** — identify the command, target role, and supplied files.
@@ -195,7 +205,7 @@ These are reference keywords, not automatic resume additions. A technology shoul
 
 ## Version
 
-Current repository version: **v1.3.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current repository version: **v2.0.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

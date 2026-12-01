@@ -33,3 +33,5 @@ jobs:
         run: python scripts/resume_evidence.py examples/sample-resume.txt
       - name: Check readability utility
         run: python scripts/resume_readability.py examples/sample-resume.txt
+      - name: Build sample application report
+        run: python scripts/resume_application.py examples/sample-resume.txt --jd examples/sample-job-description.txt --format json --output /tmp/application-report.json
