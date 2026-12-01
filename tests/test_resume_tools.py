@@ -30,7 +30,7 @@ class PrivacyTests(unittest.TestCase):
 
 class CheckerRegressionTests(unittest.TestCase):
     def test_detects_weak_duplicate_bullets_and_metrics(self):
-        sample = ("Contact\\nEmail: test@example.com\\nSummary\\n" + "x " * 260 + "\\nSkills\\nSQL\\nExperience\\n" + "- Worked on pipeline for 20% improvement\\n" + "- Worked on pipeline for 20% improvement\\nEducation\\nBSc\\n")
+        sample = ("Contact\nEmail: test@example.com\nSummary\n" + "x " * 260 + "\nSkills\nSQL\nExperience\n" + "- Worked on pipeline for 20% improvement\n" + "- Worked on pipeline for 20% improvement\nEducation\nBSc\n")
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"resume.txt"; path.write_text(sample,encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
