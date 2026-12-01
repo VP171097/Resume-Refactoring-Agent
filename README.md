@@ -2,7 +2,7 @@
 
 **A command-driven AI skill for resume audits, ATS-aware improvements, job-description tailoring, and LinkedIn alignment.**
 
-Choose an operation by entering a short command. The agent executes that operation against your supplied resume and supporting information—without inventing experience, skills, metrics, or achievements.
+Choose an operation by entering a short command. The agent works from your supplied resume and supporting information without inventing experience, skills, metrics, or achievements.
 
 > **Core principle:** Improve how real experience is presented. Never manufacture experience.
 
@@ -14,15 +14,15 @@ Choose an operation by entering a short command. The agent executes that operati
 4. For job tailoring, also provide the job description.
 
 Examples:
-
 - **/audit** Senior Data Engineer
 - **/tailor** Data Engineer — use the attached job description
-- **/rewrite** Experience section — make bullets concise and impact-focused
+- **/rewrite** Experience section — concise, impact-focused bullets
+- **/quality** Check the attached resume file
 - **/ats** Keep it to two pages and use a single-column layout
 - **/linkedin** Align my headline and About with my resume
 - **/final** Check this resume before I apply
 
-Enter **/help** at any time to see all commands.
+Enter **/help** to see all commands.
 
 ## Command reference
 
@@ -33,6 +33,7 @@ Enter **/help** at any time to see all commands.
 | /tailor | /jd, /match | Tailors resume to a job and creates a match/gap matrix | Resume + job description |
 | /rewrite | /experience, /bullets | Rewrites selected sections and bullets | Resume or selected text |
 | /ats | /optimize | Improves ATS structure, readability, and keyword placement | Resume |
+| /quality | /automated-check, /lint | Runs automated file checks where execution is available | Resume file |
 | /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
 | /position | /career | Positions experience for a target role or seniority | Resume + target role |
 | /summary | /profile | Creates or improves the professional summary | Resume + target role |
@@ -41,53 +42,44 @@ Enter **/help** at any time to see all commands.
 | /coverletter | /cover | Drafts a role-specific cover letter | Resume + job description |
 | /all | /complete | Runs the complete improvement workflow | Resume; JD/profile optional |
 
-Commands are case-insensitive. A leading slash is optional: /audit and audit are equivalent.
+Commands are case-insensitive. A leading slash is optional.
 
-## Command examples
+## Example inputs and outputs
 
-### Audit a resume
-**/audit Senior Data Engineer**
+The `examples/` directory contains a fictional sample resume, a sample command input, and an illustrative audit output. These demonstrate the expected level of detail and evidence-based rewriting. All sample identities and career details are fictional.
 
-Returns a structured diagnosis, strengths, critical issues, weak bullets, missing evidence, ATS-readability risks, and a prioritized action plan.
+- [Sample resume input](examples/sample-input.md)
+- [Sample resume file for checker](examples/sample-resume.txt)
+- [Illustrative audit output](examples/sample-output.md)
 
-### Tailor to a job description
-**/tailor Data Engineer — prioritize Databricks, PySpark, SQL, and AWS**
+## Automated resume quality checks
 
-Provide the job description along with your resume. Each requirement is mapped to evidence as **strong**, **partial**, or **not evidenced**, followed by a tailored version.
+A local read-only checker is included:
 
-### Rewrite experience
-**/rewrite Experience section — concise, outcome-oriented bullets**
+```bash
+python -m pip install python-docx pypdf
+python scripts/check_resume.py path/to/resume.docx
+python scripts/check_resume.py path/to/resume.pdf --json report.json
+python scripts/check_resume.py path/to/resume.txt --strict
+```
 
-Rewrites selected content while preserving factual meaning. Missing metrics are requested, never guessed.
+Supported formats: TXT, MD, DOCX, and text-based PDF. The script checks extractable text, common section labels, email/phone-like patterns, common placeholders, first-person wording, and repeated headings. It reports PASS/WARN/FAIL and can write JSON.
 
-### Optimize ATS readability
-**/ats Use a clean single-column layout and keep it to two pages**
+A GitHub Actions workflow runs the checker against the sample resume on relevant pushes and pull requests.
 
-Improves headings, layout, keyword relevance, and text readability. It does not promise a particular ATS score or interview outcome.
+- [Automated checks guide](docs/automated-quality-checks.md)
+- [Quality checker source](scripts/check_resume.py)
+- [GitHub Actions workflow](.github/workflows/resume-quality.yml)
 
-### Align LinkedIn
-**/linkedin Align my headline, About, Experience, and Skills with this resume**
+**Limitations:** Checks are heuristic. They cannot validate the truth of claims, inspect every visual layout defect, reproduce a specific employer's ATS, or guarantee ATS parsing or hiring outcomes. Human review is required.
 
-Checks dates, titles, projects, skills, and claims for consistency while adapting the writing style to LinkedIn.
+## DOCX and PDF generation
 
-### Final checks
-**/final Check factual accuracy, dates, links, and ATS readability**
+The document guide explains how to generate an editable DOCX using `python-docx` and a PDF using ReportLab Platypus, with code examples and a final validation checklist.
 
-Checks the revised resume before submission.
+- [DOCX/PDF generation guide](docs/docx-pdf-generation.md)
 
-### Complete workflow
-**/all target role: Senior Data Engineer**
-
-Runs audit, job matching when a JD is provided, resume refactoring, optional LinkedIn alignment when profile content is provided, and final QA.
-
-## How command routing works
-
-- The first recognized command selects the operation.
-- Only that operation runs unless multiple commands are explicitly requested.
-- If a required input is missing, the agent asks only for that input.
-- If no command is supplied, the agent asks the user to choose one or enter /help; it does not silently run the full workflow.
-- Additional instructions after a command are treated as constraints for that operation.
-- Commands can be combined explicitly, for example: **/audit + /tailor + /final**.
+Recommended delivery: create and review the DOCX first, export or generate the PDF from the same approved content, compare the extracted text, then run `/quality` and `/final`.
 
 ## Workflow
 
@@ -100,18 +92,7 @@ Runs audit, job matching when a JD is provided, resume refactoring, optional Lin
 
 ## Data Engineering specialization
 
-The repository includes a Data Engineering keyword reference for experience involving:
-
-- **Languages:** SQL, Python, PySpark
-- **Processing:** Apache Spark, batch processing, streaming
-- **Platforms:** Databricks, Azure, AWS
-- **Lakehouse:** Delta Lake, medallion architecture, Auto Loader, Unity Catalog
-- **Azure services:** Azure Data Factory, ADLS, Azure Cosmos DB
-- **AWS services:** Amazon S3 and other AWS data services, where applicable
-- **Integration:** Apache Kafka, CDC, schema evolution
-- **Performance:** partitioning, broadcast joins, data skew, predicate pushdown
-- **Delivery:** Git, Jenkins, Bitbucket, CI/CD
-- **Governance:** access controls, data lineage, secrets management
+The repository includes a Data Engineering keyword reference for experience involving SQL, Python, PySpark, Apache Spark, Databricks, Delta Lake, Lakehouse, Azure Data Factory, ADLS, AWS S3, Kafka, streaming, CDC, orchestration, medallion architecture, performance tuning, CI/CD, and governance.
 
 These are reference keywords, not automatic resume additions. A technology should appear only when the candidate's actual experience supports it and it is relevant to the target role.
 
@@ -120,18 +101,15 @@ These are reference keywords, not automatic resume additions. A technology shoul
     Resume-Refactoring-Agent/
     ├── SKILL.md
     ├── README.md
+    ├── VERSION
+    ├── CHANGELOG.md
+    ├── examples/
+    ├── docs/
+    ├── scripts/
+    ├── .github/workflows/
     ├── references/
-    │   ├── ats-guidelines.md
-    │   ├── resume-writing-guide.md
-    │   ├── data-engineering-keywords.md
-    │   └── achievement-bullet-guide.md
     ├── workflows/
-    │   ├── resume-audit.md
-    │   ├── jd-tailoring.md
-    │   └── linkedin-sync.md
     └── templates/
-        ├── data-engineer-resume.md
-        └── resume-review-checklist.md
 
 ## Accuracy and responsible use
 
@@ -143,17 +121,9 @@ These are reference keywords, not automatic resume additions. A technology shoul
 - Do not claim a guaranteed ATS score, interview, or job offer.
 - Keep personal contact information private unless the candidate chooses to include it.
 
-## ATS note
+## Version
 
-Applicant tracking systems differ by vendor, employer configuration, and recruitment process. This project provides general resume readability and relevance guidance; it does not connect to or reproduce a specific employer's ATS. Any match assessment is an informed review, not a guaranteed system score.
-
-## Output recommendations
-
-When supported by available tools, provide an editable DOCX, a submission-ready PDF, a concise audit summary, a JD match/gap matrix when relevant, and a list of facts that still need candidate confirmation. Review generated files before submitting an application.
-
-## Contributing
-
-Keep contributions aligned with the command-driven interface and evidence-first approach. Update this command reference whenever a command or alias changes. Do not add claims that imply guaranteed ATS performance or encourage fabricated resume content.
+Current repository version: **v1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
