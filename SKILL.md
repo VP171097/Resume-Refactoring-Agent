@@ -24,6 +24,8 @@ Commands are case-insensitive. A leading slash is optional. The first recognized
 | /match | /jd-match | Measure literal term overlap against a supplied job description |
 | /gaps | /missing-keywords | Identify JD terms not found in the resume for candidate verification |
 | /achievements | /achievement-builder | Create evidence-gathering prompts and safe bullet templates |
+| /timeline | /chronology | Extract employment date ranges and flag chronology items for review |
+| /privacy | /redact | Redact contact-like data from a separate TXT/MD copy |
 | /linkedin | /sync | Align resume with LinkedIn headline, About, Experience, and Skills |
 | /position | /career | Position experience for a target role, domain, or seniority |
 | /summary | /profile | Create or improve the professional summary |
@@ -45,6 +47,8 @@ Examples:
 - /match compare against the attached job description
 - /gaps identify JD terms not found in my resume
 - /achievements improve vague experience bullets
+- /timeline check employment dates and overlapping roles
+- /privacy redact my email, phone, and URLs before sharing
 - /linkedin align my headline and About with this resume
 - /position Senior Data Engineer, Databricks and AWS
 - /summary create a three-line summary for an Azure Data Engineer
@@ -95,6 +99,12 @@ Require both a resume and job description. Run `python scripts/resume_analyzer.p
 ### /achievements
 Run `python scripts/resume_analyzer.py <resume-file> --mode achievements` when possible. For vague or short bullets, ask about the deliverable, personal contribution, tools, scale, and verified outcomes. Use templates only; never invent metrics or ownership.
 
+### /timeline
+Run `python scripts/resume_timeline.py <resume.txt-or-md>` when available. Report extracted ranges, reversed dates, future starts, and possible overlaps. Label overlaps as review prompts because concurrent work may be legitimate. Confirm all findings with the candidate.
+
+### /privacy
+Run `python scripts/resume_privacy.py <resume.txt-or-md> --output <redacted-copy>` when available. The utility replaces email-like addresses, phone-like numbers, and URLs in a separate output; it never overwrites the source. Explain that redaction is partial, not guaranteed anonymization, and ask the user to review the result.
+
 ### /linkedin
 Compare headline, About, Experience, Skills, dates, titles, and projects. Identify inconsistencies and propose platform-appropriate wording. Do not assume LinkedIn content is current.
 
@@ -114,7 +124,7 @@ Check dates, titles, employer names, spelling, tense, unsupported claims, techno
 Draft a role-specific letter using verified resume evidence and the supplied JD. Do not claim motivation, experience, or achievements the user has not confirmed.
 
 ### /all
-Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, and final QA. If essential inputs are missing, ask for them before proceeding.
+Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, chronology review, privacy review if requested, and final QA. If essential inputs are missing, ask for them before proceeding.
 
 ## DOCX and PDF output
 When document-generation tools or libraries are available, provide an editable DOCX and a PDF based on the same approved content. Use a clean single-column design, standard headings, common fonts, real paragraph styles, and simple bullets. Keep contact details in the document body. Avoid layout tables, floating text boxes, charts, icons, and images by default. For programmatic generation, use python-docx for DOCX and ReportLab Platypus for PDF. Follow `docs/docx-pdf-generation.md`. Reopen and inspect both files, compare their text, and run /quality before delivery. Never claim file generation unless the files were actually created and checked.
