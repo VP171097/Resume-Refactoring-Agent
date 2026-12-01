@@ -34,6 +34,10 @@ Enter **/help** to see all commands.
 | /rewrite | /experience, /bullets | Rewrites selected sections and bullets | Resume or selected text |
 | /ats | /optimize | Improves ATS structure, readability, and keyword placement | Resume |
 | /quality | /automated-check, /lint | Runs automated file checks where execution is available | Resume file |
+| /score | /resume-score | Scores resume content across six dimensions | Resume |
+| /match | /jd-match | Measures literal JD term coverage | Resume + JD |
+| /gaps | /missing-keywords | Finds JD terms not present for verification | Resume + JD |
+| /achievements | /achievement-builder | Builds evidence prompts and safe bullet templates | Resume |
 | /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
 | /position | /career | Positions experience for a target role or seniority | Resume + target role |
 | /summary | /profile | Creates or improves the professional summary | Resume + target role |
