@@ -20,6 +20,10 @@ Commands are case-insensitive. A leading slash is optional. The first recognized
 | /rewrite | /experience, /bullets | Rewrite selected resume sections and bullets without changing facts |
 | /ats | /optimize | Improve ATS readability, structure, formatting, and natural keyword coverage |
 | /quality | /automated-check, /lint | Run automated file-level quality checks where code execution is available; otherwise perform a structured text review |
+| /score | /resume-score | Score resume content across six transparent quality dimensions |
+| /match | /jd-match | Measure literal term overlap against a supplied job description |
+| /gaps | /missing-keywords | Identify JD terms not found in the resume for candidate verification |
+| /achievements | /achievement-builder | Create evidence-gathering prompts and safe bullet templates |
 | /linkedin | /sync | Align resume with LinkedIn headline, About, Experience, and Skills |
 | /position | /career | Position experience for a target role, domain, or seniority |
 | /summary | /profile | Create or improve the professional summary |
@@ -37,6 +41,10 @@ Examples:
 - /rewrite Experience section — concise, impact-focused bullets
 - /ats keep it to two pages and use a single-column layout
 - /quality check the attached resume.docx
+- /score evaluate resume quality across six dimensions
+- /match compare against the attached job description
+- /gaps identify JD terms not found in my resume
+- /achievements improve vague experience bullets
 - /linkedin align my headline and About with this resume
 - /position Senior Data Engineer, Databricks and AWS
 - /summary create a three-line summary for an Azure Data Engineer
@@ -75,6 +83,18 @@ Use a clean, single-column, text-first structure with standard headings. Improve
 ### /quality
 Run `python scripts/check_resume.py <resume-file>` when a code execution environment and the repository script are available. Supported formats are TXT, MD, DOCX, and text-based PDF. DOCX requires `python-docx`; PDF requires `pypdf`. Summarize PASS/WARN/FAIL findings and explain that checks are heuristic. If code execution is unavailable, inspect extracted resume text manually and clearly label the result as a manual review, not an executed script. Never claim the script ran unless it actually ran.
 
+### /score
+Run `python scripts/resume_analyzer.py <resume-file> --mode score` when code execution and the repository script are available. Explain all six dimensions and show evidence signals. Scores are heuristic content-quality indicators, not ATS scores or hiring probabilities. If no JD is supplied, disclose that JD alignment is a neutral placeholder, not a match result.
+
+### /match
+Require both a resume and job description. Run `python scripts/resume_analyzer.py <resume-file> --mode match --jd <jd-file>` when possible. Report literal term overlap, matched terms, and terms not found. Review synonyms and context manually; a hit does not prove proficiency.
+
+### /gaps
+Require both a resume and job description. Run `python scripts/resume_analyzer.py <resume-file> --mode gaps --jd <jd-file>` when possible. Treat not-found terms as questions to investigate, never as a recommendation to add unsupported skills.
+
+### /achievements
+Run `python scripts/resume_analyzer.py <resume-file> --mode achievements` when possible. For vague or short bullets, ask about the deliverable, personal contribution, tools, scale, and verified outcomes. Use templates only; never invent metrics or ownership.
+
 ### /linkedin
 Compare headline, About, Experience, Skills, dates, titles, and projects. Identify inconsistencies and propose platform-appropriate wording. Do not assume LinkedIn content is current.
 
@@ -94,7 +114,7 @@ Check dates, titles, employer names, spelling, tense, unsupported claims, techno
 Draft a role-specific letter using verified resume evidence and the supplied JD. Do not claim motivation, experience, or achievements the user has not confirmed.
 
 ### /all
-Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, and final QA. If essential inputs are missing, ask for them before proceeding.
+Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, and final QA. If essential inputs are missing, ask for them before proceeding.
 
 ## DOCX and PDF output
 When document-generation tools or libraries are available, provide an editable DOCX and a PDF based on the same approved content. Use a clean single-column design, standard headings, common fonts, real paragraph styles, and simple bullets. Keep contact details in the document body. Avoid layout tables, floating text boxes, charts, icons, and images by default. For programmatic generation, use python-docx for DOCX and ReportLab Platypus for PDF. Follow `docs/docx-pdf-generation.md`. Reopen and inspect both files, compare their text, and run /quality before delivery. Never claim file generation unless the files were actually created and checked.
