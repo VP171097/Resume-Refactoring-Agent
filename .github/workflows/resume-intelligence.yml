@@ -27,3 +27,7 @@ jobs:
         run: python scripts/check_resume.py examples/sample-resume.txt
       - name: Score sample resume
         run: python scripts/resume_analyzer.py examples/sample-resume.txt --mode score
+      - name: Check chronology utility
+        run: python scripts/resume_timeline.py examples/sample-resume.txt
+      - name: Test privacy utility
+        run: python -m unittest tests.test_resume_tools -v
