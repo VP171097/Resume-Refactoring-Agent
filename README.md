@@ -127,4 +127,4 @@ Current repository version: **v1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-No license has been specified yet. Until a license is added, all rights are reserved by the repository owner; reuse and redistribution are not automatically granted.
+This repository uses a **proprietary, all-rights-reserved notice**. No permission is granted to copy, modify, redistribute, or commercially exploit its contents without prior written permission, subject to applicable law and GitHub's platform terms. See [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md). This is not an open-source license.
