@@ -1,0 +1,6 @@
+Senior Data Engineer
+
+Required skills: SQL, Python, PySpark, Databricks, Kafka, AWS, Airflow.
+Responsibilities include developing reliable data pipelines, improving data quality, supporting batch and streaming ingestion, and collaborating with analytics teams.
+
+This fictional job description is provided only for automated smoke testing.
