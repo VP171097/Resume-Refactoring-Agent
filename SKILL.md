@@ -26,6 +26,8 @@ Commands are case-insensitive. A leading slash is optional. The first recognized
 | /achievements | /achievement-builder | Create evidence-gathering prompts and safe bullet templates |
 | /timeline | /chronology | Extract employment date ranges and flag chronology items for review |
 | /privacy | /redact | Redact contact-like data from a separate TXT/MD copy |
+| /evidence | /claim-audit | Build a claim-to-evidence review ledger from optional supporting notes |
+| /readability | /clarity | Flag dense bullets, long sentences, vague filler, and repeated terms |
 | /linkedin | /sync | Align resume with LinkedIn headline, About, Experience, and Skills |
 | /position | /career | Position experience for a target role, domain, or seniority |
 | /summary | /profile | Create or improve the professional summary |
@@ -49,6 +51,8 @@ Examples:
 - /achievements improve vague experience bullets
 - /timeline check employment dates and overlapping roles
 - /privacy redact my email, phone, and URLs before sharing
+- /evidence build a claim evidence ledger using my notes
+- /readability review long bullets and repetitive wording
 - /linkedin align my headline and About with this resume
 - /position Senior Data Engineer, Databricks and AWS
 - /summary create a three-line summary for an Azure Data Engineer
@@ -105,6 +109,12 @@ Run `python scripts/resume_timeline.py <resume.txt-or-md>` when available. Repor
 ### /privacy
 Run `python scripts/resume_privacy.py <resume.txt-or-md> --output <redacted-copy>` when available. The utility replaces email-like addresses, phone-like numbers, and URLs in a separate output; it never overwrites the source. Explain that redaction is partial, not guaranteed anonymization, and ask the user to review the result.
 
+### /evidence
+Run `python scripts/resume_evidence.py <resume.txt-or-md> --evidence <evidence-notes.txt>` when available. Extract resume bullets and show up to three potentially relevant evidence-note matches using token overlap. Keep every claim marked MANUAL_REVIEW_REQUIRED. Ask the candidate to verify the artifact, personal contribution, scope, and outcome. A lexical match is not proof and must never be described as verified.
+
+### /readability
+Run `python scripts/resume_readability.py <resume.txt-or-md>` when available. Report long bullets (over 28 words), long estimated sentences (over 32 words), detected filler phrases, and terms repeated across at least three bullets. These are review signals, not rigid rules. Preserve necessary technical terminology and do not rewrite the source automatically.
+
 ### /linkedin
 Compare headline, About, Experience, Skills, dates, titles, and projects. Identify inconsistencies and propose platform-appropriate wording. Do not assume LinkedIn content is current.
 
@@ -124,7 +134,7 @@ Check dates, titles, employer names, spelling, tense, unsupported claims, techno
 Draft a role-specific letter using verified resume evidence and the supplied JD. Do not claim motivation, experience, or achievements the user has not confirmed.
 
 ### /all
-Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, chronology review, privacy review if requested, and final QA. If essential inputs are missing, ask for them before proceeding.
+Run audit, JD mapping when a JD is present, refactoring, optional LinkedIn alignment when profile content is present, automated quality checks where execution is available, scoring, JD match/gap analysis when a JD is present, achievement prompts, chronology review, privacy review if requested, evidence-ledger review when evidence notes are supplied, readability review, and final QA. If essential inputs are missing, ask for them before proceeding.
 
 ## DOCX and PDF output
 When document-generation tools or libraries are available, provide an editable DOCX and a PDF based on the same approved content. Use a clean single-column design, standard headings, common fonts, real paragraph styles, and simple bullets. Keep contact details in the document body. Avoid layout tables, floating text boxes, charts, icons, and images by default. For programmatic generation, use python-docx for DOCX and ReportLab Platypus for PDF. Follow `docs/docx-pdf-generation.md`. Reopen and inspect both files, compare their text, and run /quality before delivery. Never claim file generation unless the files were actually created and checked.

@@ -40,6 +40,8 @@ Enter **/help** to see all commands.
 | /achievements | /achievement-builder | Builds evidence prompts and safe bullet templates | Resume |
 | /timeline | /chronology | Extracts employment date ranges and flags chronology for review | TXT/MD resume |
 | /privacy | /redact | Redacts email, phone-like numbers, and URLs in a separate copy | TXT/MD resume |
+| /evidence | /claim-audit | Builds a claim-to-evidence review ledger | TXT/MD resume; evidence notes optional |
+| /readability | /clarity | Flags long bullets, filler phrases, and repeated terms | TXT/MD resume |
 | /linkedin | /sync | Aligns resume with LinkedIn profile content | Resume + LinkedIn content |
 | /position | /career | Positions experience for a target role or seniority | Resume + target role |
 | /summary | /profile | Creates or improves the professional summary | Resume + target role |
@@ -131,6 +133,23 @@ These new utilities accept TXT and MD. Timeline overlaps are review prompts, not
 
 See [v1.2.0 upgrade notes](docs/v1.2.0-upgrade.md).
 
+
+## v1.3.0 evidence and readability upgrade
+
+Build a claim review ledger, optionally using a plain-text evidence-notes file (one note per line):
+
+```bash
+python scripts/resume_evidence.py resume.txt --evidence evidence-notes.txt --json evidence-ledger.json
+```
+
+Review clarity signals without changing the source:
+
+```bash
+python scripts/resume_readability.py resume.txt --json readability.json
+```
+
+The evidence tool uses token overlap only to suggest candidate notes; every claim remains marked `MANUAL_REVIEW_REQUIRED`. It cannot prove authorship, ownership, skill, or impact. The readability tool flags long bullets/sentences, filler phrases, and repeated terms using approximate heuristics. Both utilities accept TXT and MD and never rewrite the resume. See [v1.3.0 upgrade notes](docs/v1.3.0-upgrade.md).
+
 ## Workflow
 
 1. **Intake** — identify the command, target role, and supplied files.
@@ -176,7 +195,7 @@ These are reference keywords, not automatic resume additions. A technology shoul
 
 ## Version
 
-Current repository version: **v1.2.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current repository version: **v1.3.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

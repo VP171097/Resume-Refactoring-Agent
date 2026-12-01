@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.3.0
+
+Evidence traceability and readability review upgrade.
+
+### Added
+- `/evidence` (`/claim-audit`) and `scripts/resume_evidence.py` to create a resume-claim review ledger and retrieve potentially relevant supporting notes using transparent lexical overlap.
+- `/readability` (`/clarity`) and `scripts/resume_readability.py` to flag long bullets/sentences, vague filler phrases, and repeated terms.
+- Unit tests covering evidence retrieval guardrails and readability signals.
+- v1.3.0 upgrade documentation and release notes.
+
+### Guardrails
+- Evidence overlap is a retrieval hint only; every claim remains MANUAL_REVIEW_REQUIRED.
+- The tools do not verify truth, authorship, ownership, proficiency, or impact.
+- Readability checks are heuristic and never rewrite source content.
+- New utilities accept TXT and MD; existing analyzer/checker format support is unchanged.
+- Existing commands, aliases, and proprietary copyright/license are preserved.
+
 ## v1.2.0
 
 Chronology, privacy, and quality-check reliability upgrade.

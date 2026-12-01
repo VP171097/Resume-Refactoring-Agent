@@ -29,3 +29,7 @@ jobs:
         run: python scripts/resume_analyzer.py examples/sample-resume.txt --mode score
       - name: Check chronology utility
         run: python scripts/resume_timeline.py examples/sample-resume.txt
+      - name: Check evidence ledger
+        run: python scripts/resume_evidence.py examples/sample-resume.txt
+      - name: Check readability utility
+        run: python scripts/resume_readability.py examples/sample-resume.txt
