@@ -1,0 +1,26 @@
+Alex Morgan
+alex.morgan@example.com | +1 202-555-0148 | linkedin.com/in/alex-morgan
+
+Professional Summary
+Data Engineer with 4 years of experience building data pipelines using Python, SQL, PySpark, and cloud data platforms. Worked on batch ingestion and data transformation.
+
+Skills
+Python, SQL, PySpark, Databricks, Azure Data Factory, Azure Data Lake Storage, Delta Lake, Git
+
+Experience
+Data Engineer — Example Analytics Ltd.
+January 2022 – Present
+- Worked on data pipelines using PySpark and SQL.
+- Created notebooks for data transformation.
+- Worked with Azure Data Factory to load files.
+- Fixed issues in production pipelines.
+- Worked with business and QA teams.
+
+Junior Data Engineer — Sample Systems Inc.
+July 2020 – December 2021
+- Used SQL to query source data.
+- Helped maintain batch jobs.
+- Supported testing and documentation.
+
+Education
+BSc, Computer Science — Example University, 2020
