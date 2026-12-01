@@ -1,0 +1,25 @@
+name: Resume quality checks
+
+on:
+  push:
+    paths:
+      - "scripts/**"
+      - "examples/**"
+      - ".github/workflows/resume-quality.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "examples/**"
+      - ".github/workflows/resume-quality.yml"
+  workflow_dispatch:
+
+jobs:
+  check-sample-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run heuristic resume checks
+        run: python scripts/check_resume.py examples/sample-resume.txt
