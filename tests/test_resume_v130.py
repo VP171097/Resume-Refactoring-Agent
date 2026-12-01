@@ -21,7 +21,7 @@ class EvidenceLedgerTests(unittest.TestCase):
 class ReadabilityTests(unittest.TestCase):
     def test_flags_long_bullets_fillers_and_repetition(self):
         text=("- Responsible for successfully working on various data pipeline improvements "
-              "across several important systems while coordinating multiple stakeholders and delivery teams across distributed business units and operational groups.\n")*3
+              "across several important systems while coordinating multiple stakeholders and delivery teams across distributed business units and operational groups while supporting complex cross-functional delivery dependencies across multiple business-critical environments.\n")*3
         result=analyze_readability(text)
         self.assertEqual(len(result["long_bullets"]),3)
         self.assertIn("responsible for",result["filler_phrases"])
