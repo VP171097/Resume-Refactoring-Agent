@@ -35,3 +35,5 @@ jobs:
         run: python scripts/resume_readability.py examples/sample-resume.txt
       - name: Build sample application report
         run: python scripts/resume_application.py examples/sample-resume.txt --jd examples/sample-job-description.txt --format json --output /tmp/application-report.json
+      - name: Validate application report schema
+        run: python -c "import json; r=json.load(open('/tmp/application-report.json')); assert r['report_schema_version']=='1.0'; assert r['decision']['status']=='REVIEW_REQUIRED'"
