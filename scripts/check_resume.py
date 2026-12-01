@@ -117,35 +117,35 @@ def main() -> int:
         add("PASS", "repeated_headings", "No repeated plain-text headings detected.")
 
     # Extra heuristic signals for human review; none can prove factual accuracy.
-    bullet_lines = re.findall(r"^\\s*(?:[-*•▪]|\\d+[.)])\\s+(.+?)\\s*$", text, re.M)
-    normalized_bullets = [re.sub(r"\\W+", " ", b.lower()).strip() for b in bullet_lines]
+    bullet_lines = re.findall(r"^\s*(?:[-*•▪]|\d+[.)])\s+(.+?)\s*$", text, re.M)
+    normalized_bullets = [re.sub(r"\W+", " ", b.lower()).strip() for b in bullet_lines]
     duplicate_bullets = sorted({b for b in normalized_bullets if normalized_bullets.count(b) > 1 and b})
     if duplicate_bullets:
         add("WARN", "duplicate_bullets", f"Found {len(duplicate_bullets)} repeated bullet text(s); review for duplication.")
     else:
         add("PASS", "duplicate_bullets", "No exact duplicate bullets detected.")
 
-    weak_openers = [b for b in bullet_lines if re.match(r"(?i)^(worked on|responsible for|helped with|involved in|participated in|duties included)\\b", b)]
+    weak_openers = [b for b in bullet_lines if re.match(r"(?i)^(worked on|responsible for|helped with|involved in|participated in|duties included)\b", b)]
     if weak_openers:
         add("WARN", "weak_bullet_openers", f"Found {len(weak_openers)} vague bullet opener(s); clarify personal contribution.")
     else:
         add("PASS", "weak_bullet_openers", "No common vague bullet openers detected.")
 
-    starters = re.findall(r"(?i)^\\s*(?:[-*•▪]|\\d+[.)])\\s+([A-Za-z]+)", text, re.M)
+    starters = re.findall(r"(?i)^\s*(?:[-*•▪]|\d+[.)])\s+([A-Za-z]+)", text, re.M)
     repeated_starters = sorted(word for word, count in Counter(w.lower() for w in starters).items() if count >= 4)
     if repeated_starters:
         add("WARN", "repeated_action_verbs", "Frequently repeated bullet starters: " + ", ".join(repeated_starters))
     else:
         add("PASS", "repeated_action_verbs", "No heavily repeated bullet starters detected.")
 
-    metric_claims = re.findall(r"\\b\\d+(?:\\.\\d+)?\\s*(?:%|percent|x\\b|hours?\\b|days?\\b|weeks?\\b|months?\\b|TB\\b|GB\\b|records?\\b|rows?\\b|users?\\b)", text, re.I)
+    metric_claims = re.findall(r"\b\d+(?:\.\d+)?\s*(?:%|percent|x\b|hours?\b|days?\b|weeks?\b|months?\b|TB\b|GB\b|records?\b|rows?\b|users?\b)", text, re.I)
     if metric_claims:
         add("WARN", "numeric_claim_review", f"Found {len(metric_claims)} numeric impact/scale expression(s); verify accuracy and attribution.")
     else:
         add("PASS", "numeric_claim_review", "No common numeric impact expressions detected.")
 
-    has_month_dates = bool(re.search(r"\\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+\\d{4}\\b", text, re.I))
-    has_numeric_dates = bool(re.search(r"\\b(?:0?[1-9]|1[0-2])[/.-]\\d{4}\\b", text))
+    has_month_dates = bool(re.search(r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b", text, re.I))
+    has_numeric_dates = bool(re.search(r"\b(?:0?[1-9]|1[0-2])[/.-]\d{4}\b", text))
     if has_month_dates and has_numeric_dates:
         add("WARN", "date_format_consistency", "Multiple month/year date formats detected; standardize if appropriate.")
     else:
