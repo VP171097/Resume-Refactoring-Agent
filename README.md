@@ -81,6 +81,31 @@ The document guide explains how to generate an editable DOCX using `python-docx`
 
 Recommended delivery: create and review the DOCX first, export or generate the PDF from the same approved content, compare the extracted text, then run `/quality` and `/final`.
 
+## v1.1.0 intelligence upgrade
+
+New commands extend the agent to evidence-aware analysis:
+
+| Command | Purpose | Required input |
+|---|---|---|
+| /score | Transparent six-dimension content-quality score out of 100 | Resume |
+| /match | Literal JD term coverage with matched/not-found terms | Resume + JD |
+| /gaps | Investigate missing or weakly visible JD terms | Resume + JD |
+| /achievements | Evidence-gathering prompts and safe bullet templates | Resume |
+
+Run the analyzer locally:
+
+```bash
+python scripts/resume_analyzer.py resume.docx --mode score
+python scripts/resume_analyzer.py resume.pdf --mode match --jd job-description.txt
+python scripts/resume_analyzer.py resume.txt --mode gaps --jd job-description.txt --json gaps.json
+python scripts/resume_analyzer.py resume.txt --mode achievements
+python -m unittest discover -s tests -v
+```
+
+The scoring dimensions are experience relevance (25), technical skills (20), achievement quality (20), JD alignment (15), structure (10), and readability (10).
+
+**Important:** These are heuristic indicators, not ATS scores, hiring probabilities, or verification of competence. A keyword hit is not proof of skill; a missing term may be expressed by a synonym. Candidate confirmation is required before adding any skill, metric, or achievement.
+
 ## Workflow
 
 1. **Intake** — identify the command, target role, and supplied files.
@@ -103,6 +128,9 @@ These are reference keywords, not automatic resume additions. A technology shoul
     ├── README.md
     ├── VERSION
     ├── CHANGELOG.md
+    ├── scripts/resume_analyzer.py
+    ├── tests/
+    ├── docs/intelligence-upgrade.md
     ├── examples/
     ├── docs/
     ├── scripts/
@@ -123,7 +151,7 @@ These are reference keywords, not automatic resume additions. A technology shoul
 
 ## Version
 
-Current repository version: **v1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current repository version: **v1.1.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
